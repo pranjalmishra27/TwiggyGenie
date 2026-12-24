@@ -4,6 +4,7 @@ import path from "node:path";
 import type { Server } from "node:http";
 import { config } from "./config.ts";
 import { apiRouter } from "./http/api.ts";
+import { mcpRouter } from "./mcp/server.ts";
 import { startSimulator } from "./services/orders.ts";
 
 export function createApp() {
@@ -26,6 +27,7 @@ export function createApp() {
     next();
   });
 
+  app.use("/mcp", mcpRouter());
   app.use("/api", apiRouter());
 
   const webDist = path.resolve("dist/web");
