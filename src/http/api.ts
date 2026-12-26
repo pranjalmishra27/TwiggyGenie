@@ -8,6 +8,7 @@ import { addToCart, clearCart, updateCartItem, viewCart } from "../services/cart
 import { cancelOrder, listOrders, orderHistory, placeOrder, previewOrder, trackOrder } from "../services/orders.ts";
 import { TwiggyError } from "../services/errors.ts";
 import { bus } from "../services/events.ts";
+import { chatHandler } from "../agent/routes.ts";
 
 declare global {
   namespace Express {
@@ -147,6 +148,9 @@ export function apiRouter(): Router {
       bus.off("cart", onCart);
     });
   });
+
+  // ---------- Genie chat (SSE stream of agent events) ----------
+  r.post("/chat", requireAuth, chatHandler);
 
   r.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof TwiggyError) return res.status(err.status).json(err.toJSON());
