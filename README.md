@@ -9,7 +9,7 @@ Twiggy is a food delivery app in six Indian cities. This repo contains three pie
 > "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"
 > → search (veg, no peanut, spice ≥ 4, ≤ ₹300, ETA ≤ 30) → add → preview → *"Shall I place this order?"* → "yes" → order placed → live tracking.
 
-**Live demo:** _see the deployment section_ · **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md) · **Eval results:** [eval/results.md](eval/results.md)
+**Live demo:** https://twiggy-genie-3yh8.onrender.com · **MCP endpoint:** `https://twiggy-genie-3yh8.onrender.com/mcp` · **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md) · **Eval results:** [eval/results.md](eval/results.md)
 
 ---
 
@@ -49,7 +49,7 @@ The delivery address defaults to a central point in the city. A signed-in web us
 
 ## Connecting an MCP client
 
-URL: `http://localhost:8787/mcp` (or the deployed URL + `/mcp`). Header: `Authorization: Bearer <token>`.
+URL: `https://twiggy-genie-3yh8.onrender.com/mcp` (deployed) or `http://localhost:8787/mcp` (local). Header: `Authorization: Bearer <token>`.
 
 **MCP Inspector:** `npx @modelcontextprotocol/inspector`, then choose transport *Streamable HTTP*, enter the URL, and add the `Authorization` header (or put the token in *Bearer Token*).
 
@@ -148,6 +148,13 @@ Honest notes:
 - Searching "spicy" matched nothing because dish names don't contain the word. Dishes are now searchable by derived tags (spicy, mild, light, sweet, jain…).
 
 ## Deployment
+
+Live at **https://twiggy-genie-3yh8.onrender.com** (Render free plan: the first request after 15 idle minutes takes ~30–50 s to wake up; user accounts and orders reset on redeploy, the catalogue reseeds automatically).
+
+```bash
+curl -s -X POST https://twiggy-genie-3yh8.onrender.com/api/eval/token -H 'content-type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
 
 The service is a single container (see `Dockerfile` and `render.yaml`):
 
